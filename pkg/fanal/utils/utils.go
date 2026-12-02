@@ -45,6 +45,15 @@ func IsGzip(f *bufio.Reader) bool {
 	return buf[0] == 0x1F && buf[1] == 0x8B && buf[2] == 0x8
 }
 
+// IsZstd reports whether the stream starts with the zstd frame magic number.
+func IsZstd(f *bufio.Reader) bool {
+	buf, err := f.Peek(4)
+	if err != nil {
+		return false
+	}
+	return bytes.Equal(buf, []byte{0x28, 0xB5, 0x2F, 0xFD})
+}
+
 func IsExecutable(fileInfo os.FileInfo) bool {
 	// For Windows
 	if filepath.Ext(fileInfo.Name()) == ".exe" {
