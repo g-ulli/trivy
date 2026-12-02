@@ -12,7 +12,7 @@ import (
 	"github.com/moby/moby/client"
 	"github.com/stretchr/testify/require"
 
-	gzutil "github.com/aquasecurity/trivy/pkg/fanal/utils/gzip"
+	"github.com/aquasecurity/trivy/pkg/fanal/utils/compress"
 )
 
 type DockerClient struct {
@@ -71,7 +71,7 @@ func (c *DockerClient) ImageCleanLoad(t *testing.T, ctx context.Context, archive
 
 	// Extract RepoTags from archive
 	opener := func() (io.ReadCloser, error) {
-		return gzutil.OpenFile(archivePath)
+		return compress.OpenFile(archivePath)
 	}
 
 	manifest, err := tarball.LoadManifest(opener)

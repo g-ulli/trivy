@@ -8,7 +8,7 @@ import (
 	"github.com/samber/lo"
 	"golang.org/x/xerrors"
 
-	gzutil "github.com/aquasecurity/trivy/pkg/fanal/utils/gzip"
+	"github.com/aquasecurity/trivy/pkg/fanal/utils/compress"
 )
 
 type dockerArchive struct {
@@ -39,6 +39,6 @@ func tryDockerArchive(fileName string) (v1.Image, error) {
 
 func fileOpener(fileName string) func() (io.ReadCloser, error) {
 	return func() (io.ReadCloser, error) {
-		return gzutil.OpenFile(fileName)
+		return compress.OpenFile(fileName)
 	}
 }
